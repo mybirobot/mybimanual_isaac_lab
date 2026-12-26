@@ -46,8 +46,8 @@ Phát triển từ [OpenArm Isaac Lab](https://github.com/enactic/openarm_isaac_
 </p>
 
 Hàng trên: reach hai tay, mở ngăn kéo. Hàng dưới: gắp cube, nhặt cube đặt
-vào hộp. Trục màu là vị trí đích. Episode và chu kỳ đổi đích được rút ngắn
-khi quay, tốc độ phát là tốc độ thật. Task nâng khay và chuyền bóng chưa có
+vào hộp. Trục màu là vị trí đích. GIF phát chậm, bằng 1/3 tốc độ thật,
+và đã cắt bớt các đoạn robot đứng yên. Task nâng khay và chuyền bóng chưa có
 policy đã train nên chưa có demo.
 
 ## Layout
