@@ -14,8 +14,8 @@
 #
 # Modified from OpenArm Isaac Lab 0.2.0 (Enactic, Inc.) for the mybimanual robot; see NOTICE.
 
-"""Left-right mirror of the two-arm tasks (reach, cube lifting and placing, tray lifting, towel
-folding) for RSL-RL symmetry augmentation.
+"""Left-right mirror of the two-arm tasks (reach, cube lifting and placing, tray lifting) for RSL-RL symmetry
+augmentation.
 
 The robot is mirror-symmetric about the xz plane of its root frame; its hands mirror to within 0.23 mm. Mirroring swaps
 the two arms and grippers and reflects every position through that plane. A left joint maps to the same joint of the
@@ -119,16 +119,7 @@ def _observation_keys(env, cfg, size):
         command = cfg.params["command_name"]
         signs = [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0]
         return [((command, k), (_swap_side(command), k), signs[k]) for k in range(size)]
-    if func == "towel_keypoints_b":
-        # A grid of points, row by row; the columns run from side to side.
-        rows, columns = cfg.params["rows"], cfg.params["columns"]
-        points = [(row, column) for row in range(rows) for column in range(columns)]
-        return [
-            ((func, row, column, k), (func, row, columns - 1 - column, k), s)
-            for row, column in points
-            for k, s in enumerate([1.0, -1.0, 1.0])
-        ]
-    if func in ("tcp_position_in_robot_root_frame", "tcp_to_object", "towel_tcp_position_b"):
+    if func in ("tcp_position_in_robot_root_frame", "tcp_to_object"):
         # One hand's vector mirrors into the other hand's. The frame of the left hand may be called just "end_effector".
         frames = env.scene["ee_frame"].data.target_frame_names
         other = frames[1 - frames.index(cfg.params["hand"])]

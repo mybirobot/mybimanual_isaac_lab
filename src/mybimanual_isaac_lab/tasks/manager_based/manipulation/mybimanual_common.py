@@ -157,16 +157,13 @@ def use_self_collision_failure(cfg, threshold=0.0):
 
 
 def nonfinite_physics(env):
-    """Whether the state of any articulation, rigid object or deformable is not finite; ``nonfinite_state`` explains the
-    cause."""
+    """Whether the state of any articulation or rigid object is not finite; ``nonfinite_state`` explains the cause."""
     bad = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
     values = []
     for asset in env.scene.articulations.values():
         values += [asset.data.joint_pos, asset.data.joint_vel]
     for asset in env.scene.rigid_objects.values():
         values += [asset.data.root_pos_w, asset.data.root_quat_w, asset.data.root_lin_vel_w, asset.data.root_ang_vel_w]
-    for asset in env.scene.deformable_objects.values():
-        values.append(asset.data.nodal_pos_w)
     for value in values:
         bad |= ~torch.isfinite(value.torch).flatten(1).all(dim=1)
     return bad

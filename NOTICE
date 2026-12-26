@@ -16,7 +16,7 @@ Changes from OpenArm Isaac Lab
 * The robot mybimanual is added, with its URDF, meshes, USD, the script that
   builds the USD, and its configurations of the reach, cabinet, lift,
   lift_tray and handover tasks.
-* The tasks place (cube into a box) and fold (towel folding) are added.
+* The task place (cube into a box) is added.
 * The shared task code uses the joints and bodies of mybimanual. Files that
   come from OpenArm Isaac Lab and were changed say so below their license
   header.
@@ -29,9 +29,3 @@ Other sources
   Copyright (c) 2026, ur7e-pick-place contributors, BSD 3-Clause License. The
   license text is in that file.
   https://github.com/mgvillafane/ur7e-pick-place
-* fold/mdp/rewards.py is adapted from LeHome Challenge 2026 and
-  lehome_solution, both Apache License 2.0, and from Isaac Lab, BSD 3-Clause
-  License.
-  https://github.com/lehome-official/lehome-challenge
-  https://github.com/IliaLarchenko/lehome_solution
-  https://github.com/isaac-sim/IsaacLab

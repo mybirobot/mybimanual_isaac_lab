@@ -122,25 +122,6 @@ def spawn_mybimanual(prim_path, cfg, translation=None, orientation=None, **kwarg
     return prim
 
 
-def spawn_mybimanual_for_cloth(prim_path, cfg, translation=None, orientation=None, **kwargs):
-    """Spawn the robot with signed distance fields on the colliders of the hands.
-
-    Newton needs them to collide the faces and edges of a cloth, and not just its nodes, with a mesh.
-    """
-    from pxr import Sdf, Usd, UsdGeom, UsdPhysics
-
-    prim = spawn_mybimanual(prim_path, cfg, translation, orientation, **kwargs)
-    hands = {body for side in SIDES for body in (HAND_BODY[side], *FINGER_BODIES[side])}
-    for collider in Usd.PrimRange(prim):
-        path = str(collider.GetPath()).split("/")
-        if collider.IsA(UsdGeom.Mesh) and collider.HasAPI(UsdPhysics.CollisionAPI) and hands.intersection(path):
-            # Newton takes one of the two representations.
-            collider.RemoveAppliedSchema("NewtonMeshCollisionAPI")
-            collider.AddAppliedSchema("NewtonSDFCollisionAPI")
-            collider.CreateAttribute("newton:sdfMaxResolution", Sdf.ValueTypeNames.Int).Set(64)
-    return prim
-
-
 MYBIMANUAL_CFG = ArticulationCfg(
     prim_path="{ENV_REGEX_NS}/Robot",
     spawn=sim_utils.UsdFileCfg(
