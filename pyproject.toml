@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mybimanual_isaac_lab"
+version = "0.1.0"
+description = "Isaac Lab manipulation tasks for the two-arm robot mybimanual, derived from OpenArm Isaac Lab by Enactic, Inc."
+license = "Apache-2.0"
+license-files = ["LICENSE.txt", "NOTICE"]
+readme = "README.md"
+keywords = ["isaaclab", "bimanual", "manipulation", "reinforcement-learning"]
+classifiers = [
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.12,<3.13"
+dependencies = ["isaaclab>=3.0.0"]
+
+[project.entry-points."isaaclab.tasks"]
+mybimanual_isaac_lab = "mybimanual_isaac_lab.tasks"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mybimanual_isaac_lab.tasks.manager_based.manipulation.assets" = ["Mybimanual/usd/*.usd"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E402", "F403"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]

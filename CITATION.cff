@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite OpenArm Isaac Lab by Enactic, Inc., on which it is based."
+title: mybimanual_isaac_lab
+version: 0.1.0
+type: software
+license: Apache-2.0
+authors:
+  - name: mybimanual_isaac_lab contributors
+references:
+  - type: software
+    title: OpenArm Isaac Lab
+    version: 0.2.0
+    commit: cec6b0e17b2be6eebc65bd7063b99c5ba192e87b
+    authors:
+      - name: "Enactic, Inc."
+    repository-code: https://github.com/enactic/openarm_isaac_lab
+    license: Apache-2.0
+  - type: article
+    title: "Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning"
+    authors:
+      - name: Isaac Lab Project Developers
+    doi: 10.48550/arXiv.2511.04831
+    url: https://arxiv.org/abs/2511.04831
+    year: 2025

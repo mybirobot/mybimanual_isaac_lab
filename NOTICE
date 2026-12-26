@@ -1,0 +1,37 @@
+mybimanual_isaac_lab
+
+This project is a derivative work of OpenArm Isaac Lab.
+
+    OpenArm Isaac Lab 0.2.0
+    Copyright 2025 Enactic, Inc.
+    https://github.com/enactic/openarm_isaac_lab
+    commit cec6b0e17b2be6eebc65bd7063b99c5ba192e87b
+    Licensed under the Apache License, Version 2.0 (see LICENSE.txt)
+
+Changes from OpenArm Isaac Lab
+------------------------------
+* The package is renamed to mybimanual_isaac_lab. The OpenArm robots, their
+  task configurations, the ROS 2 bridge, the examples and the documentation
+  are removed.
+* The robot mybimanual is added, with its URDF, meshes, USD, the script that
+  builds the USD, and its configurations of the reach, cabinet, lift,
+  lift_tray and handover tasks.
+* The tasks place (cube into a box) and fold (towel folding) are added.
+* The shared task code uses the joints and bodies of mybimanual. Files that
+  come from OpenArm Isaac Lab and were changed say so below their license
+  header.
+
+This project is not affiliated with or endorsed by Enactic, Inc.
+
+Other sources
+-------------
+* place/mdp/rewards.py is adapted from ur7e-pick-place (commit d7b93f1),
+  Copyright (c) 2026, ur7e-pick-place contributors, BSD 3-Clause License. The
+  license text is in that file.
+  https://github.com/mgvillafane/ur7e-pick-place
+* fold/mdp/rewards.py is adapted from LeHome Challenge 2026 and
+  lehome_solution, both Apache License 2.0, and from Isaac Lab, BSD 3-Clause
+  License.
+  https://github.com/lehome-official/lehome-challenge
+  https://github.com/IliaLarchenko/lehome_solution
+  https://github.com/isaac-sim/IsaacLab
